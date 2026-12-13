@@ -7,6 +7,10 @@ library of T3-styled components.
 This is a proof of concept: it answers "does a coding agent's answer read better as a card, a table
 and a few stats than as markdown" before any of it is worth maintaining.
 
+![Two fences rendered in the chat: a pull request summary with a warning, four stats, a checks
+table and a paragraph, then a review card with a badge, two scores, a callout and a
+snippet](images/openui-fences.png)
+
 ## Where it lives
 
 | File                                                                                    | Role                                                       |
