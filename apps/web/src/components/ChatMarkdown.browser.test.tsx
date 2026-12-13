@@ -1506,3 +1506,33 @@ it("reads a list item's word from its text, not from a formula's TeX beside it",
     markdown.lastIndexOf("x"),
   );
 });
+
+describe("OpenUI fences", () => {
+  const PROGRAM = [
+    "root = Stack([card])",
+    'card = Card("Run status", [summary])',
+    'summary = Text("412 passed, 3 failed")',
+  ].join("\n");
+  const fenced = (isStreaming: boolean) => (
+    <ChatMarkdown
+      cwd="/tmp/project"
+      text={["```openui", PROGRAM, "```"].join("\n")}
+      isStreaming={isStreaming}
+    />
+  );
+
+  it("draws a program from the chat library instead of showing its source", async () => {
+    setup();
+    await using screen = await render(fenced(false));
+    await expect.element(screen.getByText("Run status")).toBeVisible();
+    await expect.element(screen.getByText("412 passed, 3 failed")).toBeVisible();
+  });
+
+  it("keeps an unfinished streaming fence as code", async () => {
+    setup();
+    await using screen = await render(
+      <ChatMarkdown cwd="/tmp/project" text={["```openui", PROGRAM].join("\n")} isStreaming />,
+    );
+    expect(screen.container.textContent).toContain("root = Stack([card])");
+  });
+});
