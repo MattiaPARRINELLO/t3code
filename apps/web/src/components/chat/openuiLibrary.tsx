@@ -82,7 +82,7 @@ const Badge = defineComponent({
   component: ({ props }) => (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-sm border px-1.5 py-0.5 font-medium text-xs",
+        "inline-flex shrink-0 items-center self-start rounded-sm border px-1.5 py-0.5 font-medium text-xs",
         BADGE_TONE_CLASS[props.tone ?? "neutral"],
       )}
     >
